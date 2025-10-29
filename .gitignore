@@ -1,0 +1,22 @@
+# ignore node modules
+node_modules/
+
+
+# ignore environment files
+.env
+
+
+# ignore log files
+*.log
+
+# ignore os specific files
+.DS_Store
+Thumbs.db
+
+
+
+# Ignre IDE specific files
+.vscode/
+.idea/
+
+
