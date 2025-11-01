@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  role_id Int     @id(map: "PK__roles__760965CC5DFD7BE3") @default(autoincrement())
+  title   String  @db.NVarChar(20)
+  users   User[] 
+  @@map("roles") 
+}
+
+model User { 
+  user_id Int     @id(map: "PK__users__B9BE370FB97A5632") @default(autoincrement())
+  role_id Int
+  name    String  @db.NVarChar(100)
+  status  String? @db.NVarChar(20)
+  present Boolean
+  role    Role    @relation(fields: [role_id], references: [role_id], onUpdate: NoAction, map: "Fk_users_roles")
+  @@map("users")
+}
