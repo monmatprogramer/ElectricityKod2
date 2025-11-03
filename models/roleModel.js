@@ -34,7 +34,7 @@ class RoleModel{
     }
     
     // Find by ID
-    async findById(roleId){
+    async getById(roleId){
         //get id roleId.role_id
         //check validation
         if(
@@ -58,6 +58,15 @@ class RoleModel{
         }
         //return result
         return existOrNot;
+    }
+    async getAll(){
+        try {
+            const roles = await prisma.role.findMany();
+            return roles;
+        } catch (error) {
+            logger.error("Error fetching all roles:", error.message);
+            throw error;
+        }
     }
 }
 

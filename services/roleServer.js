@@ -17,6 +17,26 @@ class RoleService{
             
         }
     }
+    async getRolesById(roleId){
+        try {
+             const role = new RoleModel();
+            const result = await role.getById(roleId);
+            return result;
+        } catch (error) {
+            logger.error(`RoleService getAllRoles Error: ${error.message}`);
+            throw error;
+        }
+    }
+    async getAllRoles(){
+        try {
+            const role = new RoleModel();
+            const result = await role.getAll();
+            return result;
+        } catch (error) {
+            logger.error(`RoleService getAllRoles Error: ${error.message}`);
+            throw error;
+        }
+    }
 }
 
 
